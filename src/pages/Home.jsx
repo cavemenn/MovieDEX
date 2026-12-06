@@ -6,6 +6,8 @@ function Home() {
     const [movies, setMovies] = useState([]);
     const [searchTerm, setSearchTerm] = useState("Batman");
     const [inputValue, setInputValue] = useState("Batman");
+    const [filterText, setFilterText] = useState("");
+    const [filterBy, setFilterBy] = useState("title");
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
 
@@ -54,6 +56,24 @@ function Home() {
         setSearchTerm(trimmed);
     }
 
+    function handleFilterChange(e) {
+        let value = e.target.value;
+        if (filterBy === "year") {
+            // Allow only numbers for year filter
+            value = value.replace(/\D/g, "");
+        }
+        setFilterText(value);
+    }
+
+    const filteredMovies = movies.filter((movie) => {
+        if (filterBy === "title") {
+            return movie.Title.toLowerCase().includes(filterText.toLowerCase());
+        } else if (filterBy === "year") {
+            return movie.Year.includes(filterText);
+        }
+        return true;
+    });
+
     return (
         
         <div>
@@ -69,11 +89,24 @@ function Home() {
             <button type="submit">Search</button>
         </form>
 
+        <input
+            type="text"
+            value={filterText}
+            onChange={handleFilterChange}
+            maxLength={filterBy === "year" ? 4 : undefined}
+            inputMode={filterBy === "year" ? "numeric" : "text"}
+            placeholder={`Filter by ${filterBy}...`}
+        />
+        <select value={filterBy} onChange={(e) => setFilterBy(e.target.value)}>
+            <option value="title">Title</option>
+            <option value="year">Year</option>
+        </select>
+
         {loading && <p>Loading...</p>}
         {error && <p>{error}</p>}
 
         <div>
-            {movies.map((movie) => (
+            {filteredMovies.map((movie) => (
             <div key={movie.imdbID}>
                 <img src={movie.Poster} alt={movie.Title} width="150" />
                 <h3>{movie.Title}</h3>
