@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import SearchBar from "../components/SearchBar.jsx";
 import FilterBar from "../components/FilterBar.jsx";
 import MovieCard from "../components/MovieCard.jsx";
+import Pagination from "../components/Pagination.jsx";
 
 const API_KEY = import.meta.env.VITE_OMDB_API_KEY;
 
@@ -11,6 +12,7 @@ function Home() {
     const [inputValue, setInputValue] = useState("Batman");
     const [filterText, setFilterText] = useState("");
     const [filterBy, setFilterBy] = useState("title");
+    const [currentPage, setCurrentPage] = useState(1);
     const [totalResults, setTotalResults] = useState(0);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
@@ -29,7 +31,7 @@ function Home() {
 
             try {
                 const response = await fetch(
-                `https://www.omdbapi.com/?apikey=${API_KEY}&s=${searchTerm}&type=movie&page=1`
+                `https://www.omdbapi.com/?apikey=${API_KEY}&s=${searchTerm}&type=movie&page=${currentPage}`
                 );
                 const data = await response.json(); 
 
@@ -54,7 +56,7 @@ function Home() {
         
         fetchMovies();
     
-    }, [searchTerm]);
+    }, [searchTerm, currentPage]);
 
     function handleSearch(e) {
         e.preventDefault();
@@ -83,34 +85,49 @@ function Home() {
 
     const totalPages = Math.min(Math.ceil(totalResults / 10), 100); // OMDB API has a maximum of 1000 results (100 pages)
 
+    function handlePageChange(newPage) {
+        if (newPage >= 1 && newPage <= totalPages) {
+            setCurrentPage(newPage);
+        }
+    }
+
     return (
         
         <div>
-        <h1>MovieDEX</h1>
+            <h1>MovieDEX</h1>
 
-        <SearchBar
-            inputValue={inputValue}
-            onInputChange={(e) => setInputValue(e.target.value)}
-            onSubmit={handleSearch}
-        />
+            <SearchBar
+                inputValue={inputValue}
+                onInputChange={(e) => setInputValue(e.target.value)}
+                onSubmit={handleSearch}
+            />
 
-        <FilterBar
-            filterBy={filterBy}
-            filterText={filterText}
-            onFilterByChange={(e) => setFilterBy(e.target.value)}
-            onFilterTextChange={handleFilterChange}
-        />
+            <FilterBar
+                filterBy={filterBy}
+                filterText={filterText}
+                onFilterByChange={(e) => setFilterBy(e.target.value)}
+                onFilterTextChange={handleFilterChange}
+            />
 
-        {loading && <p>Loading...</p>}
-        {error && <p>{error}</p>}
+            {loading && <p>Loading...</p>}
+            {error && <p>{error}</p>}
 
-        <p>Total Results: {totalPages} | Showing {filteredMovies.length}</p>
+            <p>Total Results: {totalPages} | Showing {filteredMovies.length}</p>
 
-        <div>
-            {filteredMovies.map((movie) => (
-                <MovieCard key={movie.imdbID} movie={movie} />
-            ))}
-        </div>
+            <div>
+                {filteredMovies.map((movie) => (
+                    <MovieCard key={movie.imdbID} movie={movie} />
+                ))}
+            </div>
+
+            <Pagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                loading={loading}
+                onPrevious={() => handlePageChange(currentPage - 1)}
+                onNext={() => handlePageChange(currentPage + 1)}
+            />
+
         </div>    
     );
 }
