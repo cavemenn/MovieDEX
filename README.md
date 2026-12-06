@@ -1,16 +1,68 @@
-# React + Vite
+# MovieDEX
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A movie discovery web app built with React and the OMDb API. Search for any movie, filter the results, browse through pages, and save your favourites to a personal watchlist.
 
-Currently, two official plugins are available:
+**Live demo:** https://movie-dex-eight.vercel.app/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![Home Page](<Screenshot From 2026-12-06 23-40-21.png>)
+![Watchlist Page](<Screenshot From 2026-12-06 23-41-24.png>)
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Search movies** by title using the OMDb API
+- **Filter results** by title or by year (year accepts numbers only)
+- **Pagination** with Previous and Next button
+- **Total results count** and number of movies currently shown
+- **Watchlist** page to view all your saved movies
+- **Add and remove** movies from the watchlist directly on the movie cards
+- **No duplicates**: each movie is identified by its unique `imdbID`
+- **Live watchlist counter** in the navbar
+- **Saved in your browser**: the watchlist is stored in `localStorage`, so it is still there after refreshing or reopening the browser
+- **Loading and error messages** for slow connections, failed requests and searches with no results
+- **Responsive design**: 3 columns on large screens, 2 on tablets, 1 on phones
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- React
+- JavaScript
+- Vite
+- React Router
+- OMDb API
+- localStorage
+- CSS
+- Vercel (deployment)
+
+## Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/MovieDEX.git
+cd MovieDEX
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Add your API key
+
+Get a free key from [omdbapi.com](https://www.omdbapi.com/apikey.aspx), then create a file called `.env` in the project root:
+
+```env
+VITE_OMDB_API_KEY=your_api_key_here
+```
+
+### 4. Run the app
+
+```bash
+npm run dev
+```
+
+Open the link shown in the terminal (usually `http://localhost:5173`).
+
+## Credits
+
+Movie data provided by the [OMDb API](https://www.omdbapi.com/).
