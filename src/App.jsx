@@ -5,7 +5,10 @@ import Home from "./pages/Home";
 import Watchlist from "./pages/Watchlist";
 
 function App() {
-  const [watchlist, setWatchlist] = useState([]);
+  const [watchlist, setWatchlist] = useState(() => {
+    const savedWatchlist = localStorage.getItem("watchlist");
+    return savedWatchlist ? JSON.parse(savedWatchlist) : [];
+  });
 
   useEffect(() => {
     localStorage.setItem("watchlist", JSON.stringify(watchlist));

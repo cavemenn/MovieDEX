@@ -37,7 +37,7 @@ function Home({ watchlist, onAddToWatchlist, onRemoveFromWatchlist  }) {
 
                 if (data.Response === "True") { 
                     setMovies(data.Search); // if true, it will give out 3 keys which are Search, totalResults, Response
-                    setTotalResults(data.totalResults);
+                    setTotalResults(Number(data.totalResults));
                 } else {
                     setMovies([]); // if false, will give our 2 keys which are Response and Error. So we will set movies to an empty array
                     console.log(data.Error);
@@ -63,6 +63,8 @@ function Home({ watchlist, onAddToWatchlist, onRemoveFromWatchlist  }) {
         const trimmed = inputValue.trim();
         if (trimmed === "") return;
         setSearchTerm(trimmed);
+        setCurrentPage(1); // Reset to first page on new search
+        setFilterText(""); // Reset filter text on new search
     }
 
     function handleFilterChange(e) {
@@ -112,7 +114,7 @@ function Home({ watchlist, onAddToWatchlist, onRemoveFromWatchlist  }) {
             {loading && <p>Loading...</p>}
             {error && <p>{error}</p>}
 
-            <p>Total Results: {totalPages} | Showing {filteredMovies.length}</p>
+            <p>Total Results: {totalResults} | Showing {filteredMovies.length}</p>
 
             <div>
                 {filteredMovies.map((movie) => (
