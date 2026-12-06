@@ -1,4 +1,7 @@
 import { useState, useEffect } from "react";
+import SearchBar from "../components/SearchBar.jsx";
+import FilterBar from "../components/FilterBar.jsx";
+import MovieCard from "../components/MovieCard.jsx";
 
 const API_KEY = import.meta.env.VITE_OMDB_API_KEY;
 
@@ -30,11 +33,11 @@ function Home() {
                 const data = await response.json(); 
 
                 if (data.Response === "True") { 
-                setMovies(data.Search); // if true, it will give out 3 keys which are Search, totalResults, Response
+                    setMovies(data.Search); // if true, it will give out 3 keys which are Search, totalResults, Response
                 } else {
-                setMovies([]); // if false, will give our 2 keys which are Response and Error. So we will set movies to an empty array
-                console.log(data.Error);
-                setError(data.Error); // Set the error message from the API response
+                    setMovies([]); // if false, will give our 2 keys which are Response and Error. So we will set movies to an empty array
+                    console.log(data.Error);
+                    setError(data.Error); // Set the error message from the API response
                 }
             } catch (err) {
                 console.log(err);
@@ -79,45 +82,27 @@ function Home() {
         <div>
         <h1>MovieDEX</h1>
 
-        <form onSubmit={handleSearch}>
-            <input
-                type="text"
-                value={inputValue}
-                onChange={(e) => setInputValue(e.target.value)}
-                placeholder="Search for a movie..."
-            />
-            <button type="submit">Search</button>
-        </form>
-
-        <input
-            type="text"
-            value={filterText}
-            onChange={handleFilterChange}
-            maxLength={filterBy === "year" ? 4 : undefined}
-            inputMode={filterBy === "year" ? "numeric" : "text"}
-            placeholder={`Filter by ${filterBy}...`}
+        <SearchBar
+            inputValue={inputValue}
+            onInputChange={(e) => setInputValue(e.target.value)}
+            onSubmit={handleSearch}
         />
-        <select value={filterBy} onChange={(e) => {
-            setFilterBy(e.target.value);
-            setFilterText("");
-        }}>
-            <option value="title">Title</option>
-            <option value="year">Year</option>
-        </select>
+
+        <FilterBar
+            filterBy={filterBy}
+            filterText={filterText}
+            onFilterByChange={(e) => setFilterBy(e.target.value)}
+            onFilterTextChange={handleFilterChange}
+        />
 
         {loading && <p>Loading...</p>}
         {error && <p>{error}</p>}
 
         <div>
             {filteredMovies.map((movie) => (
-            <div key={movie.imdbID}>
-                <img src={movie.Poster} alt={movie.Title} width="150" />
-                <h3>{movie.Title}</h3>
-                <p>{movie.Year}</p>
-            </div>
+                <MovieCard key={movie.imdbID} movie={movie} />
             ))}
         </div>
-        {/* confirm that got the movie which poster, title & year */}
         </div>    
     );
 }
