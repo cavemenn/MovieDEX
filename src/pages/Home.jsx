@@ -5,6 +5,7 @@ const API_KEY = import.meta.env.VITE_OMDB_API_KEY;
 function Home() {    
     const [movies, setMovies] = useState([]);
     const [searchTerm, setSearchTerm] = useState("Batman");
+    const [inputValue, setInputValue] = useState("Batman");
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
 
@@ -46,17 +47,27 @@ function Home() {
     
     }, [searchTerm]);
 
+    function handleSearch(e) {
+        e.preventDefault();
+        const trimmed = inputValue.trim();
+        if (trimmed === "") return;
+        setSearchTerm(trimmed);
+    }
+
     return (
         
         <div>
         <h1>MovieDEX</h1>
 
-        <input
-            type="text"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Search for a movie..."
-        />
+        <form onSubmit={handleSearch}>
+            <input
+                type="text"
+                value={inputValue}
+                onChange={(e) => setInputValue(e.target.value)}
+                placeholder="Search for a movie..."
+            />
+            <button type="submit">Search</button>
+        </form>
 
         {loading && <p>Loading...</p>}
         {error && <p>{error}</p>}
