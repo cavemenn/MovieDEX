@@ -11,12 +11,18 @@ function Home() {
     useEffect(() => {
         async function fetchMovies() {
 
+            if (searchTerm.trim() === "") {
+                setMovies([]);
+                setError("Please enter a search term.");
+                return;
+            }
+
             setLoading(true);
             setError("");
 
             try {
                 const response = await fetch(
-                `https://www.omdbapi.com/?apikey=${API_KEY}&s=Batman&type=movie&page=1`
+                `https://www.omdbapi.com/?apikey=${API_KEY}&s=${searchTerm}&type=movie&page=1`
                 );
                 const data = await response.json(); 
 
@@ -38,12 +44,19 @@ function Home() {
         
         fetchMovies();
     
-    }, []);
+    }, [searchTerm]);
 
     return (
         
         <div>
         <h1>MovieDEX</h1>
+
+        <input
+            type="text"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            placeholder="Search for a movie..."
+        />
 
         {loading && <p>Loading...</p>}
         {error && <p>{error}</p>}
