@@ -104,7 +104,7 @@ function Home() {
         {loading && <p>Loading...</p>}
         {error && <p>{error}</p>}
 
-        <p>Total Results: {totalResults}</p>
+        <p>Total Results: {totalPages} | Showing {filteredMovies.length}</p>
 
         <div>
             {filteredMovies.map((movie) => (
