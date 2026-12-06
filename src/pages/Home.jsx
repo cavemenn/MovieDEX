@@ -6,7 +6,7 @@ import Pagination from "../components/Pagination.jsx";
 
 const API_KEY = import.meta.env.VITE_OMDB_API_KEY;
 
-function Home() {    
+function Home({ watchlist, onAddToWatchlist, onRemoveFromWatchlist  }) {    
     const [movies, setMovies] = useState([]);
     const [searchTerm, setSearchTerm] = useState("Batman");
     const [inputValue, setInputValue] = useState("Batman");
@@ -116,7 +116,13 @@ function Home() {
 
             <div>
                 {filteredMovies.map((movie) => (
-                    <MovieCard key={movie.imdbID} movie={movie} />
+                    <MovieCard 
+                    key={movie.imdbID} 
+                    movie={movie}
+                    isSaved={watchlist.some((m) => m.imdbID === movie.imdbID)}
+                    onAddToWatchlist={onAddToWatchlist}
+                    onRemoveFromWatchlist={onRemoveFromWatchlist}
+                    />
                 ))}
             </div>
 
