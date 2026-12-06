@@ -11,6 +11,7 @@ function Home() {
     const [inputValue, setInputValue] = useState("Batman");
     const [filterText, setFilterText] = useState("");
     const [filterBy, setFilterBy] = useState("title");
+    const [totalResults, setTotalResults] = useState(0);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
 
@@ -34,15 +35,18 @@ function Home() {
 
                 if (data.Response === "True") { 
                     setMovies(data.Search); // if true, it will give out 3 keys which are Search, totalResults, Response
+                    setTotalResults(data.totalResults);
                 } else {
                     setMovies([]); // if false, will give our 2 keys which are Response and Error. So we will set movies to an empty array
                     console.log(data.Error);
+                    setTotalResults(0);
                     setError(data.Error); // Set the error message from the API response
                 }
             } catch (err) {
                 console.log(err);
                 setError("Something went wrong. Please try again."); // For whatever other errors that may occur
                 setMovies([]);
+                setTotalResults(0);
             } finally {
                 setLoading(false);
             }
@@ -77,6 +81,8 @@ function Home() {
         return true;
     });
 
+    const totalPages = Math.min(Math.ceil(totalResults / 10), 100); // OMDB API has a maximum of 1000 results (100 pages)
+
     return (
         
         <div>
@@ -97,6 +103,8 @@ function Home() {
 
         {loading && <p>Loading...</p>}
         {error && <p>{error}</p>}
+
+        <p>Total Results: {totalResults}</p>
 
         <div>
             {filteredMovies.map((movie) => (
