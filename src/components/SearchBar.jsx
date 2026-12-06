@@ -1,6 +1,6 @@
 function SearchBar({ inputValue, onInputChange, onSubmit }) {
     return (
-        <form onSubmit={onSubmit}>
+        <form className="search-bar"onSubmit={onSubmit}>
             <input
                 type="text"
                 value={inputValue}

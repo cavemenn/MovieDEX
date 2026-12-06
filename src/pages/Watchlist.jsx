@@ -4,18 +4,18 @@ function Watchlist({ watchlist, onAddToWatchlist, onRemoveFromWatchlist}) {
 
     if (watchlist.length === 0) {
         return (
-            <div>
-                <h1>Watchlist</h1>
-                <p>Your watchlist is empty.</p>
+            <div className="watchlist-container">
+                <h1 className="title">Watchlist</h1>
+                <p className="message">Your watchlist is empty.</p>
             </div>
         );
     }
 
     return (
-        <div>
-            <h1>Watchlist</h1>
-            <p>Total Movies in Watchlist: {watchlist.length}</p>
-            <div>
+        <div className="watchlist-container">
+            <h1 className="title">Watchlist</h1>
+            <p className="results-info">Total Movies in Watchlist: {watchlist.length}</p>
+            <div className="movie-grid">
                 {watchlist.map((movie) => (
                     <MovieCard 
                         key={movie.imdbID} 

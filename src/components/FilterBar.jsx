@@ -5,7 +5,7 @@ function FilterBar({
     onFilterTextChange 
 }) {
     return (
-        <div>
+        <div className="filter-bar">
             <select value={filterBy} onChange={onFilterByChange}>
                 <option value="title">Title</option>
                 <option value="year">Year</option>

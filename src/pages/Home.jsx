@@ -3,6 +3,7 @@ import SearchBar from "../components/SearchBar.jsx";
 import FilterBar from "../components/FilterBar.jsx";
 import MovieCard from "../components/MovieCard.jsx";
 import Pagination from "../components/Pagination.jsx";
+import heroImg from "../assets/director-logo.gif";
 
 const API_KEY = import.meta.env.VITE_OMDB_API_KEY;
 
@@ -95,28 +96,33 @@ function Home({ watchlist, onAddToWatchlist, onRemoveFromWatchlist  }) {
 
     return (
         
-        <div>
-            <h1>MovieDEX</h1>
+        <div className="home-container">
+            <img src={heroImg} alt="MovieDEX Logo" className="logo" />
+            {/* <h1 className="title">MovieDEX</h1> */}
+            <h2 className="subtitle">Have a seat.</h2>
 
-            <SearchBar
-                inputValue={inputValue}
-                onInputChange={(e) => setInputValue(e.target.value)}
-                onSubmit={handleSearch}
-            />
+            <div className="search-filter-container">
+                <SearchBar
+                    inputValue={inputValue}
+                    onInputChange={(e) => setInputValue(e.target.value)}
+                    onSubmit={handleSearch}
+                />
 
-            <FilterBar
-                filterBy={filterBy}
-                filterText={filterText}
-                onFilterByChange={(e) => setFilterBy(e.target.value)}
-                onFilterTextChange={handleFilterChange}
-            />
+                <FilterBar
+                    filterBy={filterBy}
+                    filterText={filterText}
+                    onFilterByChange={(e) => setFilterBy(e.target.value)}
+                    onFilterTextChange={handleFilterChange}
+                />
+            </div>
 
-            {loading && <p>Loading...</p>}
-            {error && <p>{error}</p>}
 
-            <p>Total Results: {totalResults} | Showing {filteredMovies.length}</p>
+            {loading && <p className="message">Loading...</p>}
+            {error && <p className="message error">{error}</p>}
 
-            <div>
+            <p className="results-info">Total Results: {totalResults} | Showing {filteredMovies.length}</p>
+
+            <div className="movie-grid">
                 {filteredMovies.map((movie) => (
                     <MovieCard 
                     key={movie.imdbID} 

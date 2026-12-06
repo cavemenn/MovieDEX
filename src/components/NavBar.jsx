@@ -2,9 +2,9 @@ import { Link } from "react-router-dom";
 
 function NavBar({ watchlistCount}) {
     return (
-        <nav>
-            <Link to="/">MovieDEX</Link>
-            <Link to="/watchlist">Watchlist ({watchlistCount})</Link>
+        <nav className="navbar">
+            <Link to="/" className="nav-logo">MovieDEX</Link>
+            <Link to="/watchlist" className="nav-link">Watchlist ({watchlistCount})</Link>
         </nav>
     );
 }
