@@ -1,0 +1,61 @@
+import { useState, useEffect } from "react";
+
+const API_KEY = import.meta.env.VITE_OMDB_API_KEY;
+
+function Home() {
+  const [movies, setMovies] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    async function fetchMovies() {
+      setLoading(true);
+      setError("");
+
+      try {
+        const response = await fetch(
+          `https://www.omdbapi.com/?apikey=${API_KEY}&s=Batman&type=movie&page=1`
+        );
+        const data = await response.json(); 
+
+        if (data.Response === "True") { 
+          setMovies(data.Search); // if true, it will give out 3 keys which are Search, totalResults, Response
+        } else {
+          setMovies([]); // if false, will give our 2 keys which are Response and Error. So we will set movies to an empty array
+          console.log(data.Error);
+          setError(data.Error); // Set the error message from the API response
+        }
+      } catch (err) {
+        console.log(err);
+        setError("Something went wrong. Please try again."); // For whatever other errors that may occur
+        setMovies([]);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchMovies();
+  }, []);
+
+  return (
+    <div>
+      <h1>MovieDEX</h1>
+
+      {loading && <p>Loading...</p>}
+      {error && <p>{error}</p>}
+
+      <div>
+        {movies.map((movie) => (
+          <div key={movie.imdbID}>
+            <img src={movie.Poster} alt={movie.Title} width="150" />
+            <h3>{movie.Title}</h3>
+            <p>{movie.Year}</p>
+          </div>
+        ))}
+      </div>
+      {/* confirm that got the movie which poster, title & year */}
+    </div>
+  );
+}
+
+export default Home;
