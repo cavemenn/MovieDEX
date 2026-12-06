@@ -97,7 +97,10 @@ function Home() {
             inputMode={filterBy === "year" ? "numeric" : "text"}
             placeholder={`Filter by ${filterBy}...`}
         />
-        <select value={filterBy} onChange={(e) => setFilterBy(e.target.value)}>
+        <select value={filterBy} onChange={(e) => {
+            setFilterBy(e.target.value);
+            setFilterText("");
+        }}>
             <option value="title">Title</option>
             <option value="year">Year</option>
         </select>
