@@ -32,7 +32,7 @@ function Home({ watchlist, onAddToWatchlist, onRemoveFromWatchlist  }) {
 
             try {
                 const response = await fetch(
-                `https://www.omdbapi.com/?apikey=${API_KEY}&s=${searchTerm}&type=movie&page=${currentPage}`
+                `https://www.omdbapi.com/?apikey=${API_KEY}&s=${encodeURIComponent(searchTerm)}&type=movie&page=${currentPage}`
                 );
                 const data = await response.json(); 
 
